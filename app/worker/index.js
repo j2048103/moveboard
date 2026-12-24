@@ -99,6 +99,7 @@ var boardAnswer = /* @__PURE__ */ __name((b) => ({
   k: b.list.map((m) => m.s),
   h: b.shapes.map((m) => m.s)
 }), "boardAnswer");
+var isOrder = /* @__PURE__ */ __name((v, n) => Array.isArray(v) && v.length === n && new Set(v).size === n && v.every((x) => Number.isInteger(x) && x >= 0 && x < n), "isOrder");
 var PAST_PAGE = 30;
 var isInt = /* @__PURE__ */ __name((n, lo, hi) => typeof n === "number" && Number.isInteger(n) && n >= lo && n <= hi, "isInt");
 var isId = /* @__PURE__ */ __name((s) => typeof s === "string" && /^[A-Za-z0-9_-]{4,32}$/.test(s), "isId");
@@ -302,6 +303,8 @@ function parseClient(raw) {
   switch (m.t) {
     case "page":
       return hasCid && isPage(m.p) ? { t: "page", p: m.p, cid } : null;
+    case "lock":
+      return hasCid && typeof m.on === "boolean" ? { t: "lock", on: m.on, cid } : null;
     case "follow":
       return hasCid && typeof m.on === "boolean" ? { t: "follow", on: m.on, cid } : null;
     case "cover":
@@ -854,12 +857,13 @@ var RoomDO = class extends DurableObject2 {
       shapes: this.shapes(),
       page: m.page,
       follow: m.follow,
+      lock: !!m.lock,
       vers: this.vers,
       ended: m.ended,
       count: online.size,
       act: this.act(role),
       mine: student && m.round ? this.entries(m.round.r, id)[0] ?? null : null,
-      ...role === "teacher" ? { people: this.people(), hands: m.hands ?? [] } : {},
+      ...role === "teacher" ? { people: this.people(), hands: m.hands ?? [], ...m.src ? { src: m.src } : {} } : {},
       ...student ? { hand: !!m.hands?.includes(id), watch: this.watching() } : {}
     });
     if (role === "teacher" && m.round) this.send(server, this.answersOf(m.round));
@@ -925,6 +929,13 @@ var RoomDO = class extends DurableObject2 {
           meta.page = m.p;
           this.saveMeta();
           this.broadcast({ t: "page", p: m.p }, ws);
+        }
+        return this.send(ws, { t: "ok", cid: m.cid });
+      case "lock":
+        if (!!meta.lock !== m.on) {
+          meta.lock = m.on;
+          this.saveMeta();
+          this.broadcast({ t: "lock", on: m.on }, ws);
         }
         return this.send(ws, { t: "ok", cid: m.cid });
       case "follow":
@@ -1227,6 +1238,7 @@ var RoomDO = class extends DurableObject2 {
       deck: this.meta.deck,
       pages: this.meta.pages,
       ...this.meta.imgs ? { imgs: this.meta.imgs } : {},
+      ...this.meta.src ? { src: this.meta.src } : {},
       students: this.sql.exec(`SELECT * FROM students`).toArray(),
       rounds: this.sql.exec(`SELECT r, q FROM rounds ORDER BY n`).toArray().map((x) => {
         const q = JSON.parse(x.q);
@@ -1490,6 +1502,13 @@ var SESSION_MAX = 12 * HOUR;
 var TRASH_KEEP = 30 * 24 * HOUR;
 var FAIL_WINDOW = 10 * 6e4;
 var FAIL_MAX = { join: 300, login: 50 };
+var deckInfo = /* @__PURE__ */ __name((r) => ({
+  id: r.id,
+  title: r.title,
+  pages: JSON.parse(r.pages),
+  ...r.ord ? { order: JSON.parse(r.ord) } : {},
+  created: r.created
+}), "deckInfo");
 var MINE = `(owner = ? OR (owner = '' AND ?))`;
 var mine = /* @__PURE__ */ __name((w) => [w.email, w.rank === "super" || !w.email ? 1 : 0], "mine");
 var TABLE = { deck: "decks", session: "sessions" };
@@ -1515,7 +1534,8 @@ var DirectoryDO = class extends DurableObject3 {
       for (const [name, type] of [
         ["owner", `TEXT NOT NULL DEFAULT ''`],
         ["deleted", "INTEGER NOT NULL DEFAULT 0"],
-        ["bytes", "INTEGER"]
+        ["bytes", "INTEGER"],
+        ...t === "decks" ? [["ord", "TEXT"]] : []
       ])
         if (!has.includes(name)) this.sql.exec(`ALTER TABLE ${t} ADD COLUMN ${name} ${type}`);
     }
@@ -1743,7 +1763,12 @@ var DirectoryDO = class extends DurableObject3 {
       id,
       ...mine(who)
     ).toArray()[0];
-    return r ? { id: r.id, title: r.title, pages: JSON.parse(r.pages), created: r.created } : null;
+    return r ? deckInfo(r) : null;
+  }
+  /** 換頁面順序；呼叫前要先確認是自己的簡報 */
+  setOrder(id, order) {
+    const same = order.every((n, i) => n === i);
+    this.sql.exec(`UPDATE decks SET ord = ? WHERE id = ?`, same ? null : JSON.stringify(order), id);
   }
   /** 上傳到一半就放棄的簡報（超過一小時），取出後由呼叫端清掉圖片 */
   takeAbandoned() {
@@ -1758,12 +1783,7 @@ var DirectoryDO = class extends DurableObject3 {
       decks: this.sql.exec(
         `SELECT * FROM decks WHERE ready = 1 AND deleted = 0 AND ${MINE} ORDER BY created DESC LIMIT 1000`,
         ...mine(who)
-      ).toArray().map((r) => ({
-        id: r.id,
-        title: r.title,
-        pages: JSON.parse(r.pages),
-        created: r.created
-      })),
+      ).toArray().map(deckInfo),
       sessions: this.sessions(who, 0),
       past: this.sessions(who, 1),
       trash: this.trash(who)
@@ -2269,6 +2289,15 @@ async function api(req, env, ctx, url) {
     const list = zones.map((z, i) => ({ z, img: parts[i] }));
     return json({ covers: await deckOf(env, deck.id).setCovers(p, base, list) });
   }
+  m = path.match(/^\/api\/decks\/([\w-]{8,32})\/order$/);
+  if (m && method === "PUT") {
+    const deck = await dir.deck(me, m[1]);
+    if (!deck) return fail("not_found", 404);
+    const order = (await body2()).order;
+    if (!isOrder(order, deck.pages.length)) return fail("bad_order", 400);
+    await dir.setOrder(deck.id, order);
+    return json({ ok: true });
+  }
   m = path.match(/^\/api\/decks\/([\w-]{8,32})\/questions$/);
   if (m) {
     const deck = await dir.deck(me, m[1]);
@@ -2313,7 +2342,14 @@ async function api(req, env, ctx, url) {
     if (!deck) return fail("not_found", 404);
     const art = await deckOf(env, deck.id).forClass();
     const s = await dir.createSession(me, deck.id, deck.title);
-    await room(env, s.id).open({ ...s, ...art, deck: deck.id, title: deck.title, pages: deck.pages });
+    const o = deck.order;
+    const cls = o ? {
+      pages: o.map((n) => deck.pages[n]),
+      imgs: o.map((n) => art.imgs[n]),
+      covers: art.covers.map((c) => ({ ...c, p: o.indexOf(c.p) })),
+      src: o
+    } : { ...art, pages: deck.pages };
+    await room(env, s.id).open({ ...s, ...cls, deck: deck.id, title: deck.title });
     return json(s);
   }
   m = path.match(/^\/api\/sessions\/([\w-]{8,32})$/);
