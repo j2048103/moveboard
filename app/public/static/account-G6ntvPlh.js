@@ -1,0 +1,1 @@
+const s=["member","teacher","admin","super"],n=(e,t)=>s.indexOf(e)>=s.indexOf(t),r={super:"最高管理者",admin:"管理者",teacher:"老師",member:"未開通"},o=50*1024*1024,a=e=>String(e??"").trim().toLowerCase(),i=e=>[...new Set(e.split(/[\s,;，；、]+/).map(a).filter(Boolean))];export{o as M,r as R,n as a,i as s};

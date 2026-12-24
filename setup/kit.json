@@ -1,0 +1,59 @@
+{
+  "built": "2026-12-24 14:55",
+  "fill": [
+    "index.html",
+    "manifest.webmanifest",
+    "sw.js",
+    "guide/guide.css",
+    "guide/index.html",
+    "privacy/index.html",
+    "terms/index.html"
+  ],
+  "wrangler": {
+    "main": "worker/index.js",
+    "no_bundle": true,
+    "compatibility_date": "2026-11-01",
+    "workers_dev": true,
+    "observability": {
+      "enabled": true
+    },
+    "assets": {
+      "directory": "public",
+      "binding": "ASSETS",
+      "not_found_handling": "single-page-application",
+      "run_worker_first": [
+        "/api/*",
+        "/ws",
+        "/img/*",
+        "/photo/*",
+        "/static/*"
+      ]
+    },
+    "durable_objects": {
+      "bindings": [
+        {
+          "name": "ROOM",
+          "class_name": "RoomDO"
+        },
+        {
+          "name": "DECK",
+          "class_name": "DeckDO"
+        },
+        {
+          "name": "DIRECTORY",
+          "class_name": "DirectoryDO"
+        }
+      ]
+    },
+    "migrations": [
+      {
+        "tag": "v1",
+        "new_sqlite_classes": [
+          "RoomDO",
+          "DeckDO",
+          "DirectoryDO"
+        ]
+      }
+    ]
+  }
+}

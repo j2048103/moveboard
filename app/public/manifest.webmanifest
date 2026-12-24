@@ -1,0 +1,16 @@
+{
+  "name": "{{FULL}}",
+  "short_name": "{{NAME}}",
+  "description": "老師翻頁、劃記，全班同步看到",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "{{PAPER}}",
+  "theme_color": "{{INK}}",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "/icon-192-{{ICON}}.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512-{{ICON}}.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512-{{ICON}}.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,5 @@
+my-site/
+我的網站資訊.txt
+node_modules/
+.wrangler/
+.dev.vars

@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>使用說明｜{{NAME}}</title>
+    <meta name="description" content="{{NAME}}怎麼用：備課、上課、出題、看結果，附操作圖" />
+    <meta name="theme-color" content="{{INK}}" />
+    <link rel="icon" href="/favicon-{{ICON}}.png" type="image/png" sizes="64x64" />
+    <link rel="icon" href="/icon-192-{{ICON}}.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-{{ICON}}.png" />
+    <link rel="stylesheet" href="/guide/guide.css" />
+    <script src="/guide/theme.js"></script>
+  </head>
+  <body>
+    <nav class="bar">
+      <a class="name" href="/"
+        ><img src="/icon-192-{{ICON}}.png" alt="" />{{NAME}}<span class="en" lang="en">{{EN}}</span></a
+      >
+      <a class="sec" href="#steps">操作步驟</a>
+      <a class="sec" href="#features">功能特色</a>
+      <a class="sec" href="#admin">管理者</a>
+      <a class="sec" href="#compare">產品比較</a>
+      <a class="sec" href="#tech">使用技術</a>
+      <a class="go" href="/t"
+        ><svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M2 3h20" />
+          <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
+          <path d="m7 21 5-5 5 5" /></svg
+        >開始活動</a
+      >
+    </nav>
+    <main>
+      <div class="intro">
+        <h1><span class="grad">{{NAME}}使用說明</span></h1>
+        <p>
+          上傳一份 PDF
+          就能上課。老師翻頁、畫重點，全班的平板同時看到；隨時出題，馬上看到誰懂了、誰還沒懂。學生不用註冊，掃一下就進來。
+        </p>
+      </div>
+
+      <section id="steps">
+        <h2>一堂課怎麼上</h2>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>上傳簡報</h3>
+              <p>
+                按右上角的「開始活動」登入，把 PDF 拖進框裡。PowerPoint 或 Canva 的簡報先另存成
+                PDF。沒有簡報也可以按「開空白白板」。
+              </p>
+            </div>
+            <figure>
+              <img
+                src="/guide/img/decks.webp"
+                width="1400"
+                height="840"
+                alt="我的簡報：上傳框和一份簡報，下面有開始上課和備題按鈕"
+              />
+            </figure>
+          </li>
+          <li>
+            <div>
+              <h3>備題（可以跳過）</h3>
+              <p>
+                按「備題」再按「貼上文字出題」，把考卷的文字整段貼進來，會自動變成單選、數字、分類或排序題。
+              </p>
+              <p>按「蓋住答案」在答案上拖出一塊貼布。揭開之前，學生的平板完全拿不到底下的內容。</p>
+            </div>
+            <div>
+              <figure>
+                <img
+                  src="/guide/img/paste.webp"
+                  width="1400"
+                  height="793"
+                  loading="lazy"
+                  alt="左邊貼上四題文字，右邊顯示會變成的四題"
+                />
+              </figure>
+              <figure style="margin-top: 14px">
+                <img
+                  src="/guide/img/cover.webp"
+                  width="1400"
+                  height="1053"
+                  loading="lazy"
+                  alt="在簡報的答案上蓋一塊黃色貼布"
+                />
+              </figure>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>讓學生進來</h3>
+              <p>按「開始上課」，畫面會出現 QR 碼和 6 位數代碼。學生掃碼，填座號和暱稱就好。</p>
+              <p>要接投影機時按「投影」，會另外開一個乾淨的視窗。</p>
+            </div>
+            <div class="pair">
+              <figure>
+                <img
+                  src="/guide/img/join.webp"
+                  width="780"
+                  height="1520"
+                  loading="lazy"
+                  alt="學生手機填座號和暱稱"
+                />
+              </figure>
+              <figure>
+                <img
+                  src="/guide/img/start.webp"
+                  width="1168"
+                  height="740"
+                  loading="lazy"
+                  alt="老師畫面的 QR 碼和教室代碼"
+                />
+              </figure>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>上課、畫重點</h3>
+              <p>翻頁、畫筆、螢光筆、雷射筆，學生的畫面都會跟著動。</p>
+              <p>
+                「學生跟著我」亮著時，全班停在同一頁。關掉以後，學生可以自己往前翻；再打開就會回到老師這一頁。
+              </p>
+            </div>
+            <figure>
+              <img
+                src="/guide/img/teach.webp"
+                width="1400"
+                height="840"
+                loading="lazy"
+                alt="老師在三角形簡報上畫重點"
+              />
+            </figure>
+          </li>
+          <li>
+            <div>
+              <h3>出題</h3>
+              <p>
+                按黃色的「出題」，或鍵盤的
+                Q。備好的題目按「派出」；題目已經在簡報上時，點一下題型就能出，不必打字。
+              </p>
+              <p>可以限時，也可以同時問學生有沒有把握。</p>
+            </div>
+            <div>
+              <figure>
+                <img
+                  src="/guide/img/ask.webp"
+                  width="1168"
+                  height="1640"
+                  loading="lazy"
+                  alt="出題視窗，列出備好的題目和十一種題型"
+                />
+              </figure>
+              <figure style="margin-top: 14px">
+                <img
+                  src="/guide/img/pad-answer.webp"
+                  width="1400"
+                  height="1011"
+                  loading="lazy"
+                  alt="學生平板左邊看簡報，右邊作答"
+                />
+                <figcaption>學生的平板：左邊看題目，右邊作答。</figcaption>
+              </figure>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>馬上看結果</h3>
+              <p>交了幾份、答對多少、最多人錯在哪裡，都會自動算好。</p>
+              <p>
+                按「收題」再按「公布結果」，學生會看到自己對不對。答對率不高時，先讓學生討論，再按「再答一次」，會自動比較前後兩次。
+              </p>
+              <p>
+                投影作品時可以選「匿名」或「顯示姓名」，一開始是匿名。匿名時，投影、學生平板、放大和疊圖的畫面都不會出現姓名，只有老師右邊那一欄看得到是誰。
+              </p>
+            </div>
+            <div>
+              <figure>
+                <img
+                  src="/guide/img/result.webp"
+                  width="1400"
+                  height="840"
+                  loading="lazy"
+                  alt="單選題結果長條圖，答對率 67%"
+                />
+              </figure>
+              <figure style="margin-top: 14px">
+                <img
+                  src="/guide/img/works.webp"
+                  width="1400"
+                  height="840"
+                  loading="lazy"
+                  alt="全班的手寫作品排在右邊"
+                />
+                <figcaption>手寫題：全班的作品排在一起，按「分享」就能放大給大家看。</figcaption>
+              </figure>
+              <figure style="margin-top: 14px">
+                <img
+                  src="/guide/img/show.webp"
+                  width="1400"
+                  height="787"
+                  loading="lazy"
+                  alt="投影畫面排滿全班的手寫作品，下面只寫作品幾，沒有姓名"
+                />
+                <figcaption>按「投影全班作品」，所有作品會排滿投影畫面。</figcaption>
+              </figure>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>下課，帶走報告</h3>
+              <p>按「下課」就會看到報告：重點提醒、每個學生每一題的對錯、逐題圖表。</p>
+              <p>
+                可以下載 Excel 和全班的手寫作品，也可以列印。管理者連接 Google
+                雲端硬碟以後，下課打開報告就會自動存一份。
+              </p>
+            </div>
+            <figure>
+              <img
+                src="/guide/img/report.webp"
+                width="1400"
+                height="840"
+                loading="lazy"
+                alt="課後報告，有答對率、重點提醒和全班答題地圖"
+              />
+            </figure>
+          </li>
+        </ol>
+      </section>
+
+      <section id="features">
+        <h2>功能特色</h2>
+        <div class="even">
+          <div>
+            <figure>
+              <img
+                src="/guide/img/wall.webp"
+                width="1400"
+                height="840"
+                loading="lazy"
+                alt="監看牆，每一格是一位學生現在的畫面"
+              />
+            </figure>
+            <h3>監看牆：全班畫面一次看</h3>
+            <p>
+              按「監看」或鍵盤的
+              W。誰正在寫、誰離開畫面、誰斷線、誰舉手，一眼看得到；點一格可以放大。學生的畫面上會顯示「老師在看」。
+            </p>
+          </div>
+          <div>
+            <figure>
+              <img
+                src="/guide/img/pile.webp"
+                width="1400"
+                height="1143"
+                loading="lazy"
+                alt="全班的手寫疊在同一張簡報上，最不一樣的那一份用紅色標出"
+              />
+            </figure>
+            <h3>全班疊圖：看出誰不一樣</h3>
+            <p>
+              手寫題按「全班疊圖」，顏色越深代表越多人畫在那裡，並從差最多的開始排。也可以放上投影，不會顯示姓名。
+            </p>
+          </div>
+          <div>
+            <figure>
+              <img
+                src="/guide/img/team.webp"
+                width="1400"
+                height="840"
+                loading="lazy"
+                alt="小組共編，老師看到每一組的畫布和每個人放了幾筆"
+              />
+            </figure>
+            <h3>小組共編：一起完成同一張</h3>
+            <p>
+              出題時選幾個人一組，再按「分組並開始」。老師看得到每一組、每個人放了幾筆，還沒動手的人會標成紅色。
+            </p>
+          </div>
+          <div>
+            <figure>
+              <img
+                src="/guide/img/team-pad.webp"
+                width="1400"
+                height="1011"
+                loading="lazy"
+                alt="學生平板上的小組畫布，組員各有一個顏色"
+              />
+            </figure>
+            <h3>組員各用一個顏色</h3>
+            <p>寫的字和圖形，組員都看得到、搬得動。按垃圾桶只會清掉自己的。斷線時畫的，連上後會補上去。</p>
+          </div>
+          <div>
+            <figure>
+              <img
+                src="/guide/img/geo-draw.webp"
+                width="1400"
+                height="840"
+                loading="lazy"
+                alt="手畫的三角形，跳出變成三角形的按鈕"
+              />
+            </figure>
+            <h3>畫一個三角形，它就能動</h3>
+            <p>用畫筆隨手畫，按一下就變成真的圖形。拉頂點時角度和邊長會跟著變。</p>
+          </div>
+          <div>
+            <figure>
+              <img
+                src="/guide/img/geo-tear.webp"
+                width="1400"
+                height="840"
+                loading="lazy"
+                alt="三角形的三個角被撕下來"
+              />
+            </figure>
+            <h3>撕下三個角，拼成一直線</h3>
+            <p>可以剪開、翻面、旋轉。也能把圖形派給學生，讓每個人在自己的平板上動手做。</p>
+          </div>
+          <div>
+            <figure>
+              <img
+                src="/guide/img/pad-cover.webp"
+                width="1400"
+                height="1011"
+                loading="lazy"
+                alt="學生平板上，答案被黃色貼布蓋住"
+              />
+            </figure>
+            <h3>答案貼布</h3>
+            <p>答案由老師決定什麼時候揭曉。學生截圖、翻頁都看不到底下。</p>
+          </div>
+          <div>
+            <h3 style="margin-top: 0">斷線會自己接回來</h3>
+            <p>
+              Wi-Fi
+              斷掉時學生不用重新整理，也不用再輸入代碼。連上後會自動回到老師的頁面，正在派的題目也會出現；斷線時寫好的答案會自動補交。
+            </p>
+            <h3 style="margin-top: 20px">重播怎麼寫的</h3>
+            <p>放大一份手寫，按「重播怎麼寫的」，會照先後順序一筆一筆畫給你看。課後的報告裡也能重播。</p>
+            <h3 style="margin-top: 20px">舉手有先後</h3>
+            <p>學生按「舉手」，老師的畫面上方會出現人數，點開就是先後順序。</p>
+          </div>
+          <div>
+            <h3 style="margin-top: 0">平板寫字不誤觸</h3>
+            <p>書寫時不會變成縮放、選字或長按存圖。用觸控筆時，手掌放在螢幕上也沒關係。</p>
+            <h3 style="margin-top: 20px">省網路</h3>
+            <p>圖片每台只下載一次，之後翻頁和筆跡只傳很小的資料。</p>
+          </div>
+        </div>
+        <table>
+          <tr>
+            <th scope="row">選一選</th>
+            <td>單選、多選、是非、投票</td>
+          </tr>
+          <tr>
+            <th scope="row">動手做</th>
+            <td>分類配對、排順序、點圖、操作圖形、手寫、小組共編</td>
+          </tr>
+          <tr>
+            <th scope="row">說說看</th>
+            <td>簡答、數字、文字雲、拍照、搶答</td>
+          </tr>
+        </table>
+      </section>
+
+      <section id="admin">
+        <h2>管理者要做的事</h2>
+        <div class="even">
+          <figure>
+            <img src="/guide/img/admin.webp" width="1400" height="840" loading="lazy" alt="管理頁的白名單" />
+          </figure>
+          <div>
+            <h3 style="margin-top: 0">決定誰可以開課</h3>
+            <p>
+              登入後按「管理」，把老師的 Email
+              加進白名單，可以一次貼很多筆，也可以填「@學校網域」讓全校老師都能用。移出後會立刻失效。
+            </p>
+            <h3 style="margin-top: 20px">連接 Google 雲端硬碟</h3>
+            <p>
+              最高管理者按「連接 Google 雲端硬碟」，之後自己每堂課的 Excel 和學生作品會存進「{{NAME}}
+              上課資料」，每堂課一個資料夾，PDF 原檔也留一份。其他老師的檔案不會存進來，請他們從報告頁下載。
+            </p>
+          </div>
+        </div>
+        <table>
+          <tr>
+            <th scope="row">最高管理者</th>
+            <td>全部都能做，包含指定管理者、連接雲端硬碟</td>
+          </tr>
+          <tr>
+            <th scope="row">管理者</th>
+            <td>開課，並管理老師的白名單</td>
+          </tr>
+          <tr>
+            <th scope="row">老師</th>
+            <td>上傳簡報、開課、看自己的報告</td>
+          </tr>
+          <tr>
+            <th scope="row">學生</th>
+            <td>不用帳號，用代碼進教室</td>
+          </tr>
+        </table>
+      </section>
+
+      <section id="compare">
+        <h2>和其他產品差在哪裡</h2>
+        <p>
+          {{NAME}}是為「老師已經有簡報，想馬上讓全班動手」設計的。要現成教材、要把成績傳回學校系統，其他產品比較適合。
+        </p>
+        <div class="wide" role="region" aria-label="產品比較表" tabindex="0">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th scope="col">項目</th>
+                <th scope="col">{{NAME}}</th>
+                <th scope="col">Nearpod 免費版</th>
+                <th scope="col">Pear Deck 免費版</th>
+                <th scope="col">Polypad</th>
+                <th scope="col">學習吧課間教材</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">一堂課幾人</th>
+                <td>以 50 人設計</td>
+                <td>40 人，付費 75 到 90 人</td>
+                <td>官網沒有寫清楚</td>
+                <td>官網沒有寫</td>
+                <td>官網沒有寫</td>
+              </tr>
+              <tr>
+                <th scope="row">學生手寫作答</th>
+                <td>有，還能疊圖比較、重播每一筆</td>
+                <td>有（Draw It）</td>
+                <td>手寫和拖曳題要付費</td>
+                <td>有畫布可以畫</td>
+                <td>有塗鴉題</td>
+              </tr>
+              <tr>
+                <th scope="row">老師即時看全班</th>
+                <td>監看牆，看得到每個人正在寫什麼</td>
+                <td>有即時參與模式</td>
+                <td>教師面板要付費</td>
+                <td>指派的作業可以即時查看</td>
+                <td>看得到全班連線狀況</td>
+              </tr>
+              <tr>
+                <th scope="row">投影時匿名</th>
+                <td>預設匿名，可以切換顯示姓名</td>
+                <td>價目頁沒有寫</td>
+                <td>投影預設匿名</td>
+                <td>同公司的 Amplify Classroom 可以匿名分享</td>
+                <td>官網沒有寫</td>
+              </tr>
+              <tr>
+                <th scope="row">幾個人共用一張畫布</th>
+                <td>2 到 5 人一組，一起寫、一起搬圖形</td>
+                <td>價目頁沒有寫</td>
+                <td>價目頁沒有寫</td>
+                <td>目前不行</td>
+                <td>官網沒有寫</td>
+              </tr>
+              <tr>
+                <th scope="row">數學圖形</th>
+                <td>在簡報上畫三角形，就能拉、剪、旋轉</td>
+                <td>價目頁沒有寫</td>
+                <td>價目頁沒有寫</td>
+                <td>數學教具種類比{{NAME}}多很多</td>
+                <td>官網沒有寫</td>
+              </tr>
+              <tr>
+                <th scope="row">現成教材</th>
+                <td>沒有，用自己的簡報</td>
+                <td>有教材庫</td>
+                <td>可以搭配 Google 簡報</td>
+                <td>Amplify Classroom 有一千多堂免費課程</td>
+                <td>有課程平台</td>
+              </tr>
+              <tr>
+                <th scope="row">成績傳回學校系統</th>
+                <td>沒有，匯出 Excel</td>
+                <td>學校方案才有完整串接</td>
+                <td>可以匯出到 Google 試算表</td>
+                <td>官網沒有寫</td>
+                <td>官網沒有寫</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          其他產品依
+          <a href="https://nearpod.com/pricing" rel="noopener">Nearpod 價目頁</a>、<a
+            href="https://peardeck.com/pricing"
+            rel="noopener"
+            >Pear Deck 價目頁</a
+          >、<a
+            href="https://docs.goguardian.com/products/pear-deck/view-student-responses-privately"
+            rel="noopener"
+            >Pear Deck 說明文件</a
+          >、<a href="https://polypad.amplify.com/faqs" rel="noopener">Polypad 常見問題</a>、<a
+            href="https://www.amplify.com/classroom"
+            rel="noopener"
+            >Amplify Classroom</a
+          >
+          和<a
+            href="https://sites.google.com/dopod.com.tw/dopod-app/classroom-%E8%AA%B2%E9%96%93%E6%95%99%E6%9D%90"
+            rel="noopener"
+            >學習吧應用市集</a
+          >整理，查詢日期 2026 年 12 月 24
+          日，之後可能會改。「沒有寫」只代表在這些頁面沒查到，不代表沒有這個功能。
+        </p>
+        <p class="note">{{NAME}}的 50 人同步是用模擬載具測的，還沒在真的教室量過。</p>
+      </section>
+
+      <section id="data">
+        <h2>資料放在哪裡</h2>
+        <dl class="ask">
+          <dt>學生要給什麼資料？</dt>
+          <dd>只有座號和暱稱，不用 Email，也不用真實姓名。</dd>
+          <dt>作答會留多久？</dt>
+          <dd>
+            會一直保留，不會自動刪除。老師按刪除後，先移到「最近刪除」，30 天內可以復原，滿 30
+            天才真正刪掉。存進雲端硬碟的檔案由管理者自己保管。詳細內容寫在<a href="/privacy/">隱私權政策</a>。
+          </dd>
+          <dt>其他老師看得到我的簡報嗎？</dt>
+          <dd>看不到。每位老師只看得到自己的簡報、課堂和報告。</dd>
+          <dt>會動到我雲端硬碟裡原本的檔案嗎？</dt>
+          <dd>不會。Google 只允許它碰自己建立的檔案。</dd>
+        </dl>
+      </section>
+
+      <section id="tech">
+        <h2>使用技術</h2>
+        <svg
+          class="flow"
+          viewBox="0 0 1000 250"
+          role="img"
+          aria-label="老師和學生的裝置都連到 Cloudflare 上的教室，下課後把報告存到 Google 雲端硬碟"
+        >
+          <g fill="none" stroke="{{INK}}" stroke-width="3">
+            <path d="M250 75H375M250 185H375M625 130H745" />
+            <path
+              d="M363 67l12 8-12 8M363 177l12 8-12 8M262 67l-12 8 12 8M262 177l-12 8 12 8M733 122l12 8-12 8"
+            />
+          </g>
+          <rect x="20" y="30" width="225" height="90" rx="10" fill="#fff" stroke="#d6dce6" />
+          <text class="t" x="132" y="70">老師的電腦或平板</text>
+          <text x="132" y="98">翻頁、畫重點、出題</text>
+          <rect x="20" y="140" width="225" height="90" rx="10" fill="#fff" stroke="#d6dce6" />
+          <text class="t" x="132" y="180">學生的載具</text>
+          <text x="132" y="208">同步看、作答</text>
+          <rect x="380" y="50" width="240" height="160" rx="10" fill="{{INK}}" />
+          <text class="t w" x="500" y="110">每堂課一間教室</text>
+          <text class="w" x="500" y="142">Cloudflare 記住進度、</text>
+          <text class="w" x="500" y="168">作答，斷線後補齊</text>
+          <rect x="750" y="85" width="230" height="90" rx="10" fill="#fff" stroke="#d6dce6" />
+          <text class="t" x="865" y="125">Google 雲端硬碟</text>
+          <text x="865" y="153">下課後存報告和作品</text>
+        </svg>
+        <table>
+          <tr>
+            <th scope="row">即時同步</th>
+            <td>WebSocket 加 Cloudflare Durable Objects，每間教室有自己的伺服器和資料庫</td>
+          </tr>
+          <tr>
+            <th scope="row">網頁</th>
+            <td>Svelte 5、TypeScript、Vite，可以加入平板主畫面</td>
+          </tr>
+          <tr>
+            <th scope="row">簡報</th>
+            <td>PDF.js 在老師的瀏覽器把每頁轉成圖片，學生不必下載整份 PDF</td>
+          </tr>
+          <tr>
+            <th scope="row">登入與存檔</th>
+            <td>Google 登入、Google Drive API（只能碰自己建立的檔案）</td>
+          </tr>
+          <tr>
+            <th scope="row">檢查</th>
+            <td>
+              每次更新前，用 50 台模擬載具隨機斷線，同時派題、舉手和小組共編，確認全部同步、沒有漏掉答案
+            </td>
+          </tr>
+        </table>
+      </section>
+    </main>
+    <a class="up" href="#top" aria-label="回到上方" title="回到上方"
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" /></svg
+    ></a>
+    <footer>
+      <nav>
+        <a href="/guide/" aria-current="page"
+          ><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M12 5v16" />
+            <path
+              d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"
+            /></svg
+          >使用說明</a
+        ><a href="/privacy/"
+          ><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path
+              d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+            />
+            <path d="m9 12 2 2 4-4" /></svg
+          >隱私權政策</a
+        ><a href="/terms/"
+          ><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path
+              d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+            />
+            <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+            <path d="M10 9H8" />
+            <path d="M16 13H8" />
+            <path d="M16 17H8" /></svg
+          >服務條款</a
+        >
+      </nav>
+      {{FOOTER}}
+    </footer>
+  </body>
+</html>
