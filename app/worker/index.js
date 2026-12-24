@@ -99,7 +99,13 @@ var boardAnswer = /* @__PURE__ */ __name((b) => ({
   k: b.list.map((m) => m.s),
   h: b.shapes.map((m) => m.s)
 }), "boardAnswer");
-var isOrder = /* @__PURE__ */ __name((v, n) => Array.isArray(v) && v.length === n && new Set(v).size === n && v.every((x) => Number.isInteger(x) && x >= 0 && x < n), "isOrder");
+var orderOf = /* @__PURE__ */ __name((d) => d.order ?? d.pages.map((_, i) => i), "orderOf");
+var isOrder = /* @__PURE__ */ __name((v, now) => Array.isArray(v) && v.length === now.length && new Set(v).size === now.length && now.every((p) => v.includes(p)), "isOrder");
+var seqOf = /* @__PURE__ */ __name((d) => d.seq ?? d.pages.map((_, i) => i), "seqOf");
+var insertPage = /* @__PURE__ */ __name((seq, p, after) => {
+  const i = after === void 0 ? -1 : seq.indexOf(after);
+  return i < 0 ? [...seq, p] : [...seq.slice(0, i + 1), p, ...seq.slice(i + 1)];
+}, "insertPage");
 var PAST_PAGE = 30;
 var isInt = /* @__PURE__ */ __name((n, lo, hi) => typeof n === "number" && Number.isInteger(n) && n >= lo && n <= hi, "isInt");
 var isId = /* @__PURE__ */ __name((s) => typeof s === "string" && /^[A-Za-z0-9_-]{4,32}$/.test(s), "isId");
@@ -316,7 +322,8 @@ function parseClient(raw) {
       return put && { t: "shape", p: m.p, put, drop: m.drop, cid };
     }
     case "blank":
-      return hasCid && isPage(m.at) ? { t: "blank", at: m.at, cid } : null;
+      if (!hasCid || !isPage(m.at) || m.after !== void 0 && !isPage(m.after)) return null;
+      return { t: "blank", at: m.at, ...m.after === void 0 ? {} : { after: m.after }, cid };
     case "drag": {
       const s = parseShape(m.s);
       return s && { t: "drag", s };
@@ -853,6 +860,7 @@ var RoomDO = class extends DurableObject2 {
       deck: m.deck,
       pages: m.pages,
       imgs: m.imgs ?? m.pages.map((_, i) => String(i)),
+      ...m.seq ? { seq: m.seq } : {},
       covers: (m.covers ?? []).map((c) => this.coverFor(role, c)),
       shapes: this.shapes(),
       page: m.page,
@@ -973,10 +981,11 @@ var RoomDO = class extends DurableObject2 {
       case "blank":
         if (meta.pages.length === m.at && m.at < MAX_PAGES) {
           meta.imgs ??= meta.pages.map((_, i) => String(i));
+          meta.seq = insertPage(seqOf(meta), m.at, m.after);
           meta.pages.push(BOARD_SIZE);
           meta.imgs.push(BOARD);
           this.saveMeta();
-          this.broadcast({ t: "pages", pages: meta.pages, imgs: meta.imgs });
+          this.broadcast({ t: "pages", pages: meta.pages, imgs: meta.imgs, seq: meta.seq });
         }
         return this.send(ws, { t: "ok", cid: m.cid });
       case "named":
@@ -1239,6 +1248,7 @@ var RoomDO = class extends DurableObject2 {
       pages: this.meta.pages,
       ...this.meta.imgs ? { imgs: this.meta.imgs } : {},
       ...this.meta.src ? { src: this.meta.src } : {},
+      ...this.meta.seq ? { seq: this.meta.seq } : {},
       students: this.sql.exec(`SELECT * FROM students`).toArray(),
       rounds: this.sql.exec(`SELECT r, q FROM rounds ORDER BY n`).toArray().map((x) => {
         const q = JSON.parse(x.q);
@@ -1767,8 +1777,19 @@ var DirectoryDO = class extends DurableObject3 {
   }
   /** 換頁面順序；呼叫前要先確認是自己的簡報 */
   setOrder(id, order) {
-    const same = order.every((n, i) => n === i);
-    this.sql.exec(`UPDATE decks SET ord = ? WHERE id = ?`, same ? null : JSON.stringify(order), id);
+    this.sql.exec(
+      `UPDATE decks SET ord = CASE WHEN ? = json_array_length(pages) THEN NULL ELSE ? END WHERE id = ?`,
+      order.every((n, i) => n === i) ? order.length : -1,
+      JSON.stringify(order),
+      id
+    );
+  }
+  /** 加一頁空白頁，圖片要先存好；n 是加之前的頁數，重送不會多加 */
+  addPage(d, n, after) {
+    if (d.pages.length !== n) return;
+    const order = insertPage(orderOf(d), n, after);
+    this.sql.exec(`UPDATE decks SET pages = ? WHERE id = ?`, JSON.stringify([...d.pages, BOARD_SIZE]), d.id);
+    this.setOrder(d.id, order);
   }
   /** 上傳到一半就放棄的簡報（超過一小時），取出後由呼叫端清掉圖片 */
   takeAbandoned() {
@@ -2294,9 +2315,28 @@ async function api(req, env, ctx, url) {
     const deck = await dir.deck(me, m[1]);
     if (!deck) return fail("not_found", 404);
     const order = (await body2()).order;
-    if (!isOrder(order, deck.pages.length)) return fail("bad_order", 400);
+    if (!isOrder(order, orderOf(deck))) return fail("bad_order", 400);
     await dir.setOrder(deck.id, order);
     return json({ ok: true });
+  }
+  m = path.match(/^\/api\/decks\/([\w-]{8,32})\/blank\/(\d{1,3})$/);
+  if (m && (method === "PUT" || method === "DELETE")) {
+    const deck = await dir.deck(me, m[1]);
+    const n = Number(m[2]);
+    if (!deck) return fail("not_found", 404);
+    if (method === "DELETE") {
+      const left = orderOf(deck).filter((p) => p !== n);
+      if (left.length) await dir.setOrder(deck.id, left);
+    } else if (n === deck.pages.length) {
+      if (n >= MAX_PAGES) return fail("too_many", 400);
+      const buf = await req.arrayBuffer();
+      if (buf.byteLength > MAX_PAGE_BYTES) return fail("too_large", 413);
+      const mime = sniff(buf);
+      if (!mime) return fail("bad_image", 400);
+      await deckOf(env, deck.id).put(n, mime, buf);
+      await dir.addPage(deck, n, Number(url.searchParams.get("after") ?? -1));
+    }
+    return json({ deck: await dir.deck(me, deck.id) });
   }
   m = path.match(/^\/api\/decks\/([\w-]{8,32})\/questions$/);
   if (m) {
@@ -2346,9 +2386,9 @@ async function api(req, env, ctx, url) {
     const cls = o ? {
       pages: o.map((n) => deck.pages[n]),
       imgs: o.map((n) => art.imgs[n]),
-      covers: art.covers.map((c) => ({ ...c, p: o.indexOf(c.p) })),
+      covers: art.covers.filter((c) => o.includes(c.p)).map((c) => ({ ...c, p: o.indexOf(c.p) })),
       src: o
-    } : { ...art, pages: deck.pages };
+    } : { ...art, imgs: art.imgs.slice(0, deck.pages.length), pages: deck.pages };
     await room(env, s.id).open({ ...s, ...cls, deck: deck.id, title: deck.title });
     return json(s);
   }
