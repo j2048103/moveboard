@@ -750,7 +750,7 @@ const steps = (...li) =>
     li.map((x) => h('li', {}, x)),
   );
 const googleHead = (n, t) => [
-  h('p', { className: 'soft' }, `Google 登入　第 ${n} 頁，共 4 頁`),
+  h('p', { className: 'soft' }, `Google 登入　第 ${n} 頁，共 5 頁`),
   h('h1', {}, t),
 ];
 const nav = (prev, nextFn) => row(btn('做好了，下一頁', nextFn, 'main'), btn('回上一頁', prev, 'plain'));
@@ -779,18 +779,50 @@ function google2() {
       [p('應用程式名稱填網站的名字，支援電子郵件選你的 Gmail，按「下一步」。'), copyRow(S.settings.name)],
       p('目標對象選「外部」，按「下一步」。'),
       p('聯絡資訊填你的 Gmail，按「下一步」，勾選同意，按「建立」。'),
+    ),
+    nav(google1, google3),
+  );
+}
+/** 品牌頁沒填首頁和隱私權政策，Google 的「發布應用程式」按不下去 */
+function google3() {
+  const { siteUrl } = S.settings;
+  show(
+    0,
+    googleHead(3, '填網站網址，然後發布'),
+    steps(
+      [
+        p('打開「品牌」頁，在「應用程式首頁」貼上這一行：'),
+        link(G + 'auth/branding', '打開品牌頁'),
+        copyRow(siteUrl + '/'),
+      ],
+      [
+        p('在「應用程式隱私權政策連結」貼上這一行。你的網站已經有這一頁，不用自己寫。'),
+        copyRow(siteUrl + '/privacy/'),
+      ],
+      [
+        p('看「已授權網域」有沒有這一行，沒有的話按「新增網域」貼上：'),
+        copyRow(new URL(siteUrl).hostname.split('.').slice(-3).join('.')),
+      ],
+      p('不要上傳標誌，不然要送 Google 驗證。按「儲存」。'),
       [
         p('打開目標對象頁，按「發布應用程式」，再按「確認」。沒有發布的話，其他老師會登入不了。'),
         link(G + 'auth/audience', '打開目標對象頁'),
       ],
     ),
-    nav(google1, google3),
+    h(
+      'div',
+      { className: 'card' },
+      p(
+        '「發布應用程式」還是灰的，先確認上面的網址都儲存了。還是不行，可以在同一頁的「測試使用者」加入你和其他老師的 Gmail，就能先登入。這樣雲端硬碟大約每 7 天要重新連接一次，發布後就不用。',
+      ),
+    ),
+    nav(google2, google4),
   );
 }
-function google3() {
+function google4() {
   show(
     0,
-    googleHead(3, '建立用戶端，下載檔案'),
+    googleHead(4, '建立用戶端，下載檔案'),
     steps(
       [
         p('打開這一頁，應用程式類型選「網頁應用程式」。'),
@@ -808,10 +840,10 @@ function google3() {
         link(G + 'apis/library/drive.googleapis.com', '打開雲端硬碟 API'),
       ],
     ),
-    nav(google2, google4),
+    nav(google3, google5),
   );
 }
-function google4() {
+function google5() {
   let text = '';
   const file = h('input', { type: 'file', accept: '.json,application/json', hidden: true });
   const pick = btn('選擇下載的 JSON 檔', () => file.click());
@@ -823,7 +855,7 @@ function google4() {
   const email = h('input', { type: 'email', required: true, autocomplete: 'email' });
   show(
     0,
-    googleHead(4, '交給安裝精靈'),
+    googleHead(5, '交給安裝精靈'),
     h(
       'form',
       {
@@ -847,7 +879,7 @@ function google4() {
         p('按下去之後，通行碼會失效，已經登入的老師要改用 Google 登入。用通行碼時建立的簡報會歸到你的帳號。'),
         p('設定好後，請把下載的檔案刪掉，裡面有密鑰，不要傳給別人。'),
       ),
-      row(h('button', { className: 'main' }, '改用 Google 登入'), btn('回上一頁', google3, 'plain')),
+      row(h('button', { className: 'main' }, '改用 Google 登入'), btn('回上一頁', google4, 'plain')),
     ),
   );
 }
