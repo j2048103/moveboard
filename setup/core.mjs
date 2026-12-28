@@ -5,6 +5,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { authDomain } from './domain.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const P = (...a) => join(ROOT, ...a);
@@ -578,5 +579,6 @@ export const status = () => ({
   update: !!settings.siteUrl && settings.deployed !== KIT.built,
   old: findOld(),
   back: settings.siteUrl ? backUrls() : [],
+  domain: settings.siteUrl ? authDomain(settings.siteUrl) : '',
   folder: ROOT,
 });
